@@ -1,0 +1,53 @@
+server:
+  http_listen_port: 3200
+
+# como ele irá receber as metricas
+distributor:
+  # aqui você pode configurar diversos receivers diferentes para receber as traces
+  receivers:
+    # zipkin:
+    #   ...  
+    # jaeger:
+    #   grpc:
+    #   thrift_http:
+    #   thrift_binary:
+    #   thrift_compact:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+
+# como ele irá armazenar as metricas recebidas
+ingester:
+  max_block_duration: 5m
+
+# configuração de compactação dos blocos de metricas
+compactor:
+  compaction:
+    block_retention: 30m
+
+# onde ele irá armazenar as metricas
+storage:
+  # configuração do armazenamento local das traces aqui abaixo além de local você pode configurar outros tipos de armazenamento como S3, GCS, entre outros
+  trace:
+    backend: local
+    wal:
+      path: /tmp/tempo/wal
+    local:
+      path: /tmp/tempo/blocks
+
+
+metrics_generator:
+  registry:
+    external_labels:
+      source: tempo
+      cluster: docker-compose
+  storage:
+    remote_write:
+      - url: http://mimir:9090/api/v1/push
+        send_exemplars: true
+    
+overrides:
+  metrics_generator_processors: [service-graphs, span-metrics]

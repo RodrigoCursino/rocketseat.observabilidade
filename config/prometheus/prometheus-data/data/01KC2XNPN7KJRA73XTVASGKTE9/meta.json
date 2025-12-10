@@ -1,0 +1,18 @@
+{
+	"ulid": "01KC2XNPN7KJRA73XTVASGKTE9",
+	"minTime": 1765215487165,
+	"maxTime": 1765216800000,
+	"stats": {
+		"numSamples": 18663,
+		"numFloatSamples": 18663,
+		"numSeries": 992,
+		"numChunks": 992
+	},
+	"compaction": {
+		"level": 1,
+		"sources": [
+			"01KC2XNPN7KJRA73XTVASGKTE9"
+		]
+	},
+	"version": 1
+}
